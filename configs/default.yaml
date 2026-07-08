@@ -1,0 +1,36 @@
+# ==============================================================================
+# Hardware-Aware ANN2SNN FPGA Accelerator - Global Configuration
+# ==============================================================================
+
+project:
+  name: "Hardware-Aware-ANN2SNN-FPGA"
+  version: "1.0.0"
+  seed: 42
+  save_dir: "./outputs"
+
+dataset:
+  name: "cifar10"
+  data_dir: "./datasets/data"
+  batch_size: 128
+  num_workers: 4
+  num_classes: 10
+
+training:
+  epochs: 50
+  learning_rate: 0.1
+  momentum: 0.9
+  weight_decay: 0.0005
+  optimizer: "sgd"
+
+conversion:
+  max_timesteps: 8
+  threshold_method: "percentile"
+  percentile_value: 99.9
+  population_convergence_target: 0.85
+  quantization_error_threshold: 0.125
+
+hardware:
+  target_device: "Zynq-7020"
+  fpga_clock_freq_mhz: 100
+  gamma_latency_penalty: 0.5
+  int_precision: 8
